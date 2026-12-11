@@ -1,0 +1,93 @@
+import { ExternalLink, Quote, Star } from "lucide-react";
+import { CUSTOMER_REVIEWS, STORE_INFO } from "@/data/store";
+
+export default function Reviews() {
+  return (
+    <section
+      id="reviews"
+      className="scroll-mt-20 border-b border-[#E7E2D8] bg-[#F3EFEA] py-16 sm:py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Rating Summary Header */}
+        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E7E2D8] bg-white px-4 py-1.5 shadow-2xs">
+              <div className="flex items-center gap-0.5" aria-label="5 out of 5 stars">
+                {[...Array(5)].map((_, idx) => (
+                  <Star
+                    key={idx}
+                    className="h-4 w-4 fill-[#C88A4B] text-[#C88A4B]"
+                    aria-hidden="true"
+                  />
+                ))}
+              </div>
+              <span className="text-xs font-semibold text-[#1B3B36] sm:text-sm">
+                {STORE_INFO.rating} ★ Rating across {STORE_INFO.reviewCount}
+              </span>
+            </div>
+
+            <h2 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-[#1B3B36] sm:text-4xl">
+              Loved by Families, Students &amp; Offices in Sector 14
+            </h2>
+            <p className="mt-2.5 max-w-2xl text-base text-[#4A5552]">
+              Consistent 5.0-star feedback for wide variety across stationery,
+              gifts, cosmetics, and toys—with honest pricing and warm
+              neighbourhood service.
+            </p>
+          </div>
+
+          <a
+            href={STORE_INFO.reviewsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#1B3B36] bg-[#1B3B36] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#132B27]"
+          >
+            <span>Rate Us on Google</span>
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        {/* 3 Customer Review Cards */}
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {CUSTOMER_REVIEWS.map((review) => (
+            <article
+              key={review.id}
+              className="flex flex-col justify-between rounded-2xl border border-[#E7E2D8] bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-0.5" aria-label="5 stars">
+                    {[...Array(review.rating)].map((_, idx) => (
+                      <Star
+                        key={idx}
+                        className="h-4 w-4 fill-[#C88A4B] text-[#C88A4B]"
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </div>
+                  <Quote
+                    className="h-5 w-5 text-[#E7E2D8]"
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <p className="mt-4 text-sm leading-relaxed text-[#2D3835] sm:text-[15px]">
+                  &ldquo;{review.quote}&rdquo;
+                </p>
+              </div>
+
+              <div className="mt-6 border-t border-[#E7E2D8]/80 pt-4">
+                <p className="font-serif text-base font-semibold text-[#1B3B36]">
+                  {review.author}
+                </p>
+                <p className="text-xs font-medium text-[#6B7572]">
+                  {review.context}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

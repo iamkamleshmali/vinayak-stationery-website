@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --color-ivory: #FAF8F5;
+  --color-sand: #F3EFEA;
+  --color-border-warm: #E7E2D8;
+  --color-forest: #1B3B36;
+  --color-forest-dark: #132B27;
+  --color-gold: #C88A4B;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-hover: #1EBE5D;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FAF8F5;
+  color: #1C2523;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tactile stationery ruled lines for the Quick-List Builder notepad */
+.notepad-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    #E7E2D8 31px,
+    #E7E2D8 32px
+  );
+  line-height: 32px;
+}
