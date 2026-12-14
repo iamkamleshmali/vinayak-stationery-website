@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { ClipboardList, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
+import { useQuickList } from "@/components/QuickListContext";
 import Reveal from "@/components/Reveal";
 import { buildWhatsAppUrl, STORE_INFO } from "@/data/store";
 import { trackWhatsAppClick } from "@/lib/analytics";
@@ -27,7 +28,7 @@ function sanitizeInput(value: string): string {
 }
 
 export default function QuickListBuilder() {
-  const [items, setItems] = useState("");
+  const { itemsText: items, setItemsText: setItems } = useQuickList();
   const [customerName, setCustomerName] = useState("");
   const [preference, setPreference] = useState<Preference>("Free Home Delivery");
   const [honeypot, setHoneypot] = useState("");

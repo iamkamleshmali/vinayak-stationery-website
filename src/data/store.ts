@@ -143,9 +143,19 @@ export interface CustomerReview {
   context: string;
   quote: string;
   rating: number;
+  featured?: boolean;
 }
 
 export const CUSTOMER_REVIEWS: CustomerReview[] = [
+  {
+    id: "review-kamlesh-mali",
+    author: "Kamlesh Mali",
+    context: "Verified Google Review • Sector 14, Kopar Khairane",
+    quote:
+      "One of the best stationery and gift shops in Kopar Khairane! They have a great variety of products—from daily stationery and school/office supplies to cosmetics and gift items. The staff is polite, helpful, and the prices are very reasonable. Definitely my go-to place in Sector 14.",
+    rating: 5,
+    featured: true,
+  },
   {
     id: "review-1",
     author: "Sneha Kulkarni",

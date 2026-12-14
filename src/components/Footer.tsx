@@ -37,7 +37,13 @@ export default function Footer() {
               {STORE_INFO.hours}
             </p>
 
-            <div className="mt-5 flex flex-wrap gap-4 text-xs font-semibold text-[#E6B885]">
+            <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-[#E6B885]">
+              <Link
+                href="/#products"
+                className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-white hover:underline"
+              >
+                Products
+              </Link>
               <Link
                 href="/privacy-policy"
                 className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-white hover:underline"

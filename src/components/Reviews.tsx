@@ -1,8 +1,14 @@
-import { ExternalLink, Quote, Star } from "lucide-react";
+import { Award, ExternalLink, Quote, Star } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { CUSTOMER_REVIEWS, STORE_INFO } from "@/data/store";
 
 export default function Reviews() {
+  const featuredReview =
+    CUSTOMER_REVIEWS.find((r) => r.featured) ?? CUSTOMER_REVIEWS[0];
+  const secondaryReviews = CUSTOMER_REVIEWS.filter(
+    (r) => r.id !== featuredReview.id
+  );
+
   return (
     <section
       id="reviews"
@@ -52,9 +58,50 @@ export default function Reviews() {
           </div>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {CUSTOMER_REVIEWS.map((review, idx) => (
-            <Reveal key={review.id} delayMs={idx * 80}>
+        {/* Featured #1 Review: Kamlesh Mali */}
+        <Reveal delayMs={60}>
+          <article className="mt-10 rounded-2xl border-2 border-[#C88A4B]/55 bg-white p-6 shadow-sm sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F7EFE6] px-3.5 py-1 text-xs font-bold text-[#9A652A]">
+                  <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                  Featured Review
+                </span>
+                <div
+                  className="flex items-center gap-0.5"
+                  aria-label="5 out of 5 stars"
+                >
+                  {[...Array(featuredReview.rating)].map((_, starIdx) => (
+                    <Star
+                      key={starIdx}
+                      className="h-4 w-4 fill-[#C88A4B] text-[#C88A4B]"
+                      aria-hidden="true"
+                    />
+                  ))}
+                </div>
+              </div>
+              <Quote className="h-6 w-6 text-[#C88A4B]/45" aria-hidden="true" />
+            </div>
+
+            <p className="mt-5 font-serif text-lg leading-relaxed text-[#1B3B36] sm:text-xl">
+              &ldquo;{featuredReview.quote}&rdquo;
+            </p>
+
+            <div className="mt-6 flex flex-col justify-between gap-1 border-t border-[#E6E0D6] pt-4 sm:flex-row sm:items-center">
+              <p className="font-serif text-lg font-semibold text-[#1B3B36]">
+                {featuredReview.author}
+              </p>
+              <p className="text-xs font-semibold text-[#9A652A] sm:text-sm">
+                {featuredReview.context}
+              </p>
+            </div>
+          </article>
+        </Reveal>
+
+        {/* Remaining Customer Reviews */}
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {secondaryReviews.map((review, idx) => (
+            <Reveal key={review.id} delayMs={120 + idx * 70}>
               <article className="flex h-full flex-col justify-between rounded-2xl border border-[#E6E0D6] bg-white p-6 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
                 <div>
                   <div className="flex items-center justify-between">
