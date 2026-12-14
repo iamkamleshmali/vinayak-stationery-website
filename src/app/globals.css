@@ -4,13 +4,15 @@
   --font-serif: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
   --color-ivory: #FAF8F5;
-  --color-sand: #F3EFEA;
-  --color-border-warm: #E7E2D8;
+  --color-sage: #EEF3F0;
+  --color-sand: #F7EFE6;
+  --color-blush: #F9ECEB;
+  --color-mist: #F0EFF6;
+  --color-border-warm: #E6E0D6;
   --color-forest: #1B3B36;
   --color-forest-dark: #132B27;
   --color-gold: #C88A4B;
-  --color-whatsapp: #25D366;
-  --color-whatsapp-hover: #1EBE5D;
+  --color-gold-accessible: #9A652A;
 }
 
 html {
@@ -31,8 +33,8 @@ body {
     to bottom,
     transparent,
     transparent 31px,
-    #E7E2D8 31px,
-    #E7E2D8 32px
+    #E6E0D6 31px,
+    #E6E0D6 32px
   );
   line-height: 32px;
 }

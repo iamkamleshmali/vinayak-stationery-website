@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#1B3B36" />
+  <rect x="4" y="4" width="56" height="56" rx="13" stroke="#C88A4B" stroke-opacity="0.35" stroke-width="1.5" />
+  {/* Gift ribbon bow accent at top */}
+  <path
+    d="M32 16C28.5 11.5 22.5 11.5 22.5 15.5C22.5 18.2 26.8 18.8 32 17.5C37.2 18.8 41.5 18.2 41.5 15.5C41.5 11.5 35.5 11.5 32 16Z"
+    stroke="#C88A4B"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  {/* Geometric V monogram with fountain-pen nib slit & tip */}
+  <path
+    d="M17 20L32 50L47 20"
+    stroke="#FAF8F5"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M32 25V41"
+    stroke="#C88A4B"
+    stroke-width="2.2"
+    stroke-linecap="round"
+  />
+  <circle cx="32" cy="24" r="2.2" fill="#C88A4B" />
+</svg>

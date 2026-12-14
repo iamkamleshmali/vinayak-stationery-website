@@ -1,80 +1,98 @@
+import Link from "next/link";
 import { Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
+import WhatsAppLink from "@/components/WhatsAppLink";
 import { STORE_INFO } from "@/data/store";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#E7E2D8] bg-[#1B3B36] text-[#FAF8F5]">
+    <footer className="relative z-10 border-t border-[#E6E0D6] bg-[#1B3B36] text-[#FAF8F5]">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           {/* Brand Summary */}
           <div className="md:col-span-5">
-            <p className="font-serif text-2xl font-semibold text-white">
-              {STORE_INFO.name}
-            </p>
-            <p className="mt-1 text-xs font-medium tracking-[0.14em] text-[#C88A4B] uppercase">
-              {STORE_INFO.brandSubtitle}
-            </p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#E7E2D8]/85">
-              Trusted neighbourhood store in Kopar Khairane offering Stationery,
-              Gift Articles, Cosmetics, Toys, Imitation Jewellery, Sports Items,
-              and Xerox services under one roof.
+            <BrandLogo variant="light" />
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#E6E0D6]/90">
+              {STORE_INFO.name} — Kopar Khairane&apos;s trusted neighbourhood
+              destination for Stationery, Gift Articles, Cosmetics, Toys,
+              Imitation Jewellery, Sports Items &amp; Xerox.
             </p>
           </div>
 
-          {/* Address & Hours */}
+          {/* Store Location & Quick Links */}
           <div className="md:col-span-4">
-            <h3 className="text-xs font-semibold tracking-[0.14em] text-[#C88A4B] uppercase">
-              Store Location
+            <h3 className="text-xs font-bold tracking-[0.14em] text-[#E6B885] uppercase">
+              Visit &amp; Hours
             </h3>
-            <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-[#E7E2D8]/90">
+            <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-[#FAF8F5]/90">
               <MapPin
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#C88A4B]"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#E6B885]"
                 aria-hidden="true"
               />
               <span>{STORE_INFO.address}</span>
             </p>
-            <p className="mt-3 text-xs font-medium text-[#E7E2D8]/80">
+            <p className="mt-2.5 text-xs font-semibold text-[#E6E0D6]">
               {STORE_INFO.hours}
             </p>
+
+            <div className="mt-5 flex flex-wrap gap-4 text-xs font-semibold text-[#E6B885]">
+              <Link
+                href="/privacy-policy"
+                className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-white hover:underline"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                href="/terms"
+                className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-white hover:underline"
+              >
+                Terms of Service
+              </Link>
+            </div>
           </div>
 
-          {/* Contact & Social Links */}
+          {/* Contact & Social */}
           <div className="md:col-span-3">
-            <h3 className="text-xs font-semibold tracking-[0.14em] text-[#C88A4B] uppercase">
+            <h3 className="text-xs font-bold tracking-[0.14em] text-[#E6B885] uppercase">
               Connect With Us
             </h3>
-            <ul className="mt-3 space-y-2.5 text-sm">
+            <ul className="mt-3 space-y-1 text-sm">
               <li>
                 <a
                   href={STORE_INFO.phoneHref}
-                  className="inline-flex items-center gap-2 text-[#E7E2D8] transition-colors hover:text-white"
+                  className="inline-flex min-h-[44px] items-center gap-2 text-[#FAF8F5] transition-colors hover:text-[#E6B885]"
                 >
-                  <Phone className="h-4 w-4 text-[#C88A4B]" aria-hidden="true" />
+                  <Phone
+                    className="h-4 w-4 shrink-0 text-[#E6B885]"
+                    aria-hidden="true"
+                  />
                   <span>{STORE_INFO.phoneDisplay}</span>
                 </a>
               </li>
               <li>
-                <a
+                <WhatsAppLink
                   href={STORE_INFO.whatsappBase}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-[#E7E2D8] transition-colors hover:text-[#25D366]"
+                  trackingSource="footer_whatsapp"
+                  className="inline-flex min-h-[44px] items-center gap-2 text-[#FAF8F5] transition-colors hover:text-[#86EFAC]"
                 >
                   <MessageCircle
-                    className="h-4 w-4 text-[#25D366]"
+                    className="h-4 w-4 shrink-0 text-[#86EFAC]"
                     aria-hidden="true"
                   />
                   <span>WhatsApp Store</span>
-                </a>
+                </WhatsAppLink>
               </li>
               <li>
                 <a
                   href={STORE_INFO.emailHref}
-                  className="inline-flex items-center gap-2 text-[#E7E2D8] transition-colors hover:text-white"
+                  className="inline-flex min-h-[44px] items-center gap-2 text-[#FAF8F5] transition-colors hover:text-[#E6B885]"
                 >
-                  <Mail className="h-4 w-4 text-[#C88A4B]" aria-hidden="true" />
+                  <Mail
+                    className="h-4 w-4 shrink-0 text-[#E6B885]"
+                    aria-hidden="true"
+                  />
                   <span className="break-all">{STORE_INFO.email}</span>
                 </a>
               </li>
@@ -83,10 +101,10 @@ export default function Footer() {
                   href={STORE_INFO.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-[#E7E2D8] transition-colors hover:text-white"
+                  className="inline-flex min-h-[44px] items-center gap-2 text-[#FAF8F5] transition-colors hover:text-[#E6B885]"
                 >
                   <Instagram
-                    className="h-4 w-4 text-[#C88A4B]"
+                    className="h-4 w-4 shrink-0 text-[#E6B885]"
                     aria-hidden="true"
                   />
                   <span>{STORE_INFO.instagramHandle}</span>
@@ -96,12 +114,11 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-6 text-xs text-[#E7E2D8]/75 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-6 text-xs text-[#E6E0D6]/85 sm:flex-row">
           <p>
             &copy; {currentYear} {STORE_INFO.name}. All rights reserved.
           </p>
-          <p>{STORE_INFO.shortAddressBadge}</p>
+          <p>Sector 14, Kopar Khairane, Navi Mumbai</p>
         </div>
       </div>
     </footer>

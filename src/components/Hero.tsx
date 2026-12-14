@@ -1,130 +1,116 @@
-import Image from "next/image";
 import {
   Clock,
   MapPin,
   MessageCircle,
   PackageCheck,
+  Printer,
   Star,
   Truck,
 } from "lucide-react";
+import Reveal from "@/components/Reveal";
+import WhatsAppLink from "@/components/WhatsAppLink";
 import { STORE_INFO } from "@/data/store";
 
-const HIGHLIGHTS = [
+const HERO_PILLS = [
   { label: "Free Local Home Delivery", icon: Truck },
+  { label: "B&W & Colour Xerox", icon: Printer },
   { label: "Open Daily till 10:30 PM", icon: Clock },
   { label: "Wholesale & Retail", icon: PackageCheck },
 ];
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-[#E7E2D8] bg-[#FAF8F5] py-12 sm:py-16 lg:py-20">
-      {/* Subtle decorative warm paper radial glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-[#C88A4B]/8 blur-3xl"
-      />
-
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        {/* Left Column */}
-        <div className="lg:col-span-6">
-          {/* Trust Badge */}
+    <section className="relative overflow-hidden border-b border-[#E6E0D6] py-16 sm:py-20 lg:py-24">
+      <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <Reveal>
+          {/* Rating Trust Pill */}
           <a
             href={STORE_INFO.reviewsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#E7E2D8] bg-white px-3.5 py-1.5 text-xs font-medium text-[#1B3B36] shadow-xs transition-colors hover:border-[#C88A4B]/60 sm:text-[13px]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#E6E0D6] bg-white/90 px-4 py-2 text-xs font-semibold text-[#1B3B36] shadow-2xs transition-colors hover:border-[#C88A4B] sm:text-sm"
           >
-            <span className="inline-flex items-center gap-1 font-semibold text-[#C88A4B]">
-              <Star className="h-3.5 w-3.5 fill-[#C88A4B] text-[#C88A4B]" />
+            <span className="inline-flex items-center gap-1 font-bold text-[#9A652A]">
+              <Star
+                className="h-4 w-4 fill-[#C88A4B] text-[#C88A4B]"
+                aria-hidden="true"
+              />
               5.0 ★
             </span>
-            <span className="text-[#4B5653]">
-              Rated (266+ Google Reviews) • Sector 14, Kopar Khairane
+            <span>
+              Rated by 266+ Customers • Sector 14, Kopar Khairane
             </span>
           </a>
+        </Reveal>
 
+        <Reveal delayMs={80}>
           {/* Editorial Serif Headline */}
-          <h1 className="font-serif text-4xl font-semibold leading-[1.12] tracking-tight text-[#1B3B36] sm:text-5xl lg:text-[3.35rem]">
+          <h1 className="mx-auto mt-6 max-w-3xl font-serif text-4xl font-semibold leading-[1.12] tracking-tight text-[#1B3B36] sm:text-5xl lg:text-[3.75rem]">
             Thoughtful Stationery, Curated Gifts &amp; Everyday Care.
           </h1>
+        </Reveal>
 
+        <Reveal delayMs={150}>
           {/* Subheadline */}
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4A5552] sm:text-lg">
-            Your neighbourhood one-stop destination for school &amp; office
-            supplies, unique gifts, cosmetics, toys, sports items, and
-            Xerox—with free local home delivery in Kopar Khairane.
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#3F4A47] sm:text-lg">
+            Your trusted neighbourhood store in Kopar Khairane, Navi Mumbai for
+            school &amp; office stationery, gift hampers, cosmetics, toys,
+            imitation jewellery, sports items, and fast{" "}
+            <strong className="font-semibold text-[#1B3B36]">
+              B&amp;W &amp; Colour Xerox
+            </strong>
+            —complete with{" "}
+            <strong className="font-semibold text-[#1B3B36]">
+              Free Local Home Delivery
+            </strong>
+            .
           </p>
+        </Reveal>
 
-          {/* Dual CTA Buttons */}
-          <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
-            <a
+        <Reveal delayMs={220}>
+          {/* Dual High-Contrast CTAs */}
+          <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+            <WhatsAppLink
               href={STORE_INFO.heroWhatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1EBE5D] hover:shadow-md sm:text-base"
+              trackingSource="hero_primary_cta"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-[#15803D] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#166534] hover:shadow-md sm:w-auto sm:text-base"
             >
               <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
               <span>Send List on WhatsApp</span>
-            </a>
+            </WhatsAppLink>
 
             <a
               href={STORE_INFO.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#1B3B36]/25 bg-white px-6 py-3.5 text-sm font-semibold text-[#1B3B36] transition-all duration-200 hover:border-[#1B3B36] hover:bg-[#F3EFEA] sm:text-base"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#1B3B36]/30 bg-white px-7 py-3.5 text-sm font-semibold text-[#1B3B36] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1B3B36] hover:bg-[#F7EFE6] sm:w-auto sm:text-base"
             >
-              <MapPin className="h-4 w-4 shrink-0 text-[#C88A4B]" aria-hidden="true" />
+              <MapPin
+                className="h-4 w-4 shrink-0 text-[#9A652A]"
+                aria-hidden="true"
+              />
               <span>Get Directions</span>
             </a>
           </div>
+        </Reveal>
 
-          {/* Quick Highlight Pills */}
-          <div className="mt-8 flex flex-wrap items-center gap-2.5">
-            {HIGHLIGHTS.map(({ label, icon: Icon }) => (
+        <Reveal delayMs={280}>
+          {/* Quick Value Pills */}
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-2.5">
+            {HERO_PILLS.map(({ label, icon: Icon }) => (
               <span
                 key={label}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#E7E2D8] bg-[#F3EFEA] px-3.5 py-1.5 text-xs font-medium text-[#1B3B36]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#E6E0D6] bg-white/85 px-4 py-2 text-xs font-semibold text-[#1B3B36]"
               >
                 <Icon
-                  className="h-3.5 w-3.5 text-[#C88A4B]"
+                  className="h-3.5 w-3.5 text-[#9A652A]"
                   aria-hidden="true"
                 />
                 <span>{label}</span>
               </span>
             ))}
           </div>
-        </div>
-
-        {/* Right Column: Storefront Visual Card */}
-        <div className="lg:col-span-6">
-          <div className="relative mx-auto max-w-md overflow-hidden rounded-2xl border border-[#E7E2D8] bg-white p-2 shadow-lg lg:max-w-[490px]">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#F3EFEA]">
-              <Image
-                src="/images/store-front.jpg"
-                alt="Vinayak Stationery and Gifts Shop storefront exterior in Sector 14, Kopar Khairane, Navi Mumbai"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 490px"
-                className="object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
-              />
-              {/* Subtle bottom gradient for badge legibility */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#132B27]/75 via-[#132B27]/25 to-transparent"
-              />
-              {/* Floating Bottom Badge */}
-              <div className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4">
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#FAF8F5]/95 px-4 py-2 text-xs font-medium text-[#1B3B36] shadow-md backdrop-blur-sm sm:text-sm">
-                  <MapPin
-                    className="h-4 w-4 shrink-0 text-[#C88A4B]"
-                    aria-hidden="true"
-                  />
-                  <span>{STORE_INFO.shortAddressBadge}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import AnalyticsProvider from "@/components/AnalyticsProvider";
+import CookieConsent from "@/components/CookieConsent";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -16,24 +18,42 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://vinayakstationery.in";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title:
-    "Vinayak Stationery and Gifts Shop | Sector 14, Kopar Khairane, Navi Mumbai",
+    "Vinayak Stationery and Gifts Shop | Kopar Khairane, Navi Mumbai (5.0★)",
   description:
-    "5.0★ rated neighbourhood store in Kopar Khairane, Navi Mumbai for Stationery, Gift Articles, Cosmetics, Toys, Imitation Jewellery, Sports Items, and Xerox services. Free local home delivery.",
+    "5.0★ rated neighbourhood store in Sector 14, Kopar Khairane, Navi Mumbai for Stationery, Gift Articles, Cosmetics, Toys, Imitation Jewellery, Sports Items & B&W/Colour Xerox with free local home delivery.",
   keywords: [
     "Vinayak Stationery and Gifts Shop",
     "Stationery Kopar Khairane",
     "Gift Shop Sector 14 Kopar Khairane",
-    "Xerox Kopar Khairane",
-    "Cosmetics Toys Navi Mumbai",
+    "Xerox Kopar Khairane Navi Mumbai",
+    "Cosmetics and Toys Kopar Khairane",
+    "Return Gifts Navi Mumbai",
   ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Vinayak Stationery and Gifts Shop — Kopar Khairane, Navi Mumbai",
+    title:
+      "Vinayak Stationery and Gifts Shop — Sector 14, Kopar Khairane, Navi Mumbai",
     description:
-      "Stationery, Gifts, Cosmetics, Toys, Imitation Jewellery, Sports & Xerox under one roof. Open daily till 10:30 PM with free local home delivery.",
-    type: "website",
+      "5.0★ (266+ Reviews) • Stationery, Gifts, Cosmetics, Toys, Imitation Jewellery, Sports & Xerox under one roof. Open daily till 10:30 PM with free local home delivery.",
+    url: "/",
+    siteName: "Vinayak Stationery and Gifts Shop",
     locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Vinayak Stationery and Gifts Shop | Kopar Khairane, Navi Mumbai",
+    description:
+      "Stationery, Gifts, Cosmetics, Toys, Sports & Xerox in Sector 14, Kopar Khairane. Send your list on WhatsApp for free local home delivery.",
   },
 };
 
@@ -49,6 +69,8 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-[#FAF8F5] text-[#1C2523] selection:bg-[#1B3B36] selection:text-[#FAF8F5]">
         {children}
+        <CookieConsent />
+        <AnalyticsProvider />
       </body>
     </html>
   );

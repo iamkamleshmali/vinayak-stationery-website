@@ -1,14 +1,14 @@
 export const STORE_INFO = {
   name: "Vinayak Stationery and Gifts Shop",
   shortName: "Vinayak Stationery & Gifts",
-  brandWordmark: "Vinayak",
-  brandSubtitle: "Stationery • Gifts • Care",
+  brandTitle: "VINAYAK",
+  brandSubtitle: "STATIONERY • GIFTS • CARE",
   rating: "5.0",
   reviewCount: "266+ Reviews on Google",
-  reviewBadgeText: "5.0 ★ Rated (266+ Google Reviews) • Sector 14, Kopar Khairane",
   address:
     "104/5, Kopar Khairane Rd, Sector 14, Kopar Khairane, Navi Mumbai, Maharashtra 400709",
-  shortAddressBadge: "104/5, Sector 14, Kopar Khairane • Serving Navi Mumbai",
+  visitBadge:
+    "104/5, Sector 14, Kopar Khairane • Open Daily till 10:30 PM",
   hours: "Open Daily • Closes at 10:30 PM",
   phoneDisplay: "+91 8879443068",
   phoneHref: "tel:+918879443068",
@@ -33,15 +33,17 @@ export type CollectionCategory =
   | "Stationery & Xerox"
   | "Gifts & Hampers"
   | "Cosmetics & Care"
-  | "Toys, Games & More";
+  | "Toys & Lifestyle";
 
 export const COLLECTION_TABS: CollectionCategory[] = [
   "All",
   "Stationery & Xerox",
   "Gifts & Hampers",
   "Cosmetics & Care",
-  "Toys, Games & More",
+  "Toys & Lifestyle",
 ];
+
+export type IllustrationKey = "stationery" | "gifts" | "cosmetics" | "toys";
 
 export interface CollectionItem {
   id: string;
@@ -50,105 +52,88 @@ export interface CollectionItem {
   tag: string;
   description: string;
   highlights: string[];
-  image?: string;
-  imageAlt?: string;
-  editorialKind?: "stationery" | "jewellery-sports";
+  surfaceBg: string;
+  badgeBg: string;
+  illustration: IllustrationKey;
   whatsappPrompt: string;
 }
 
 export const COLLECTIONS: CollectionItem[] = [
   {
-    id: "gifts-mugs",
-    title: "Gifts, Mugs & Tumblers",
+    id: "stationery-xerox",
+    title: "Stationery & Xerox",
+    category: "Stationery & Xerox",
+    tag: "School, Office & Print",
+    description:
+      "Notebooks, registers, smooth gel & fountain pens, Oreva scientific calculators, files, exam boards, plus crisp B&W & Colour Xerox.",
+    highlights: [
+      "A4 registers, spiral pads & school notebooks",
+      "Gel, fountain pens, files & exam boards",
+      "Oreva scientific calculators & geometry sets",
+      "Fast B&W and Colour Xerox counter",
+    ],
+    surfaceBg: "#EEF3F0",
+    badgeBg: "#DFEAE3",
+    illustration: "stationery",
+    whatsappPrompt:
+      "Hi Vinayak Stationery! I would like to enquire about Stationery or Xerox services.",
+  },
+  {
+    id: "gifts-hampers",
+    title: "Gifts & Hampers",
     category: "Gifts & Hampers",
     tag: "Curated Gifting",
     description:
-      "Thoughtful keepsakes, everyday tumblers, and ready-to-gift hampers wrapped with care for birthdays, festivals, and return favours.",
+      "Insulated tumblers, cute Panda & Hello Kitty mugs, LED study lamps, birthday & return gifts, and festive hampers wrapped with care.",
     highlights: [
-      "Insulated tumblers & sippers",
-      "Panda & Hello Kitty mugs",
-      "LED study lamps",
+      "Insulated tumblers, sippers & flasks",
+      "Panda, Hello Kitty & ceramic coffee mugs",
+      "LED desk study lamps & tabletop clocks",
       "Birthday, return gifts & festive hampers",
     ],
-    image: "/images/gifts-collection.jpg",
-    imageAlt:
-      "Curated mugs, insulated tumblers, LED study lamps and gift articles at Vinayak Stationery and Gifts Shop",
+    surfaceBg: "#F7EFE6",
+    badgeBg: "#EFE1D0",
+    illustration: "gifts",
     whatsappPrompt:
-      "Hi Vinayak Stationery! I would like to check options and prices for Gifts, Mugs & Tumblers.",
+      "Hi Vinayak Stationery! I would like to check options and prices for Gifts & Hampers.",
   },
   {
     id: "cosmetics-care",
-    title: "Cosmetics, Perfumes & Personal Care",
+    title: "Cosmetics & Care",
     category: "Cosmetics & Care",
     tag: "Fragrance & Beauty",
     description:
-      "Trusted everyday personal care, long-lasting fragrances, skincare staples, and authentic makeup favourites for daily routines.",
+      "Long-lasting perfumes & deodorants (Bella Vita, Wild Stone), everyday skincare, haircare, makeup essentials (Lakmé, Fit Me), and hygiene staples.",
     highlights: [
       "Perfumes & deodorants (Bella Vita, Wild Stone)",
-      "Skincare & haircare essentials",
-      "Makeup staples (Lakmé, Fit Me)",
-      "Daily hygiene brands",
+      "Skincare serums, creams & sunscreens",
+      "Makeup essentials (Lakmé, Fit Me)",
+      "Haircare & daily personal hygiene",
     ],
-    image: "/images/cosmetics-care.jpg",
-    imageAlt:
-      "Perfumes, skincare, makeup essentials and personal care products at Vinayak Stationery and Gifts Shop",
+    surfaceBg: "#F9ECEB",
+    badgeBg: "#F2DCDA",
+    illustration: "cosmetics",
     whatsappPrompt:
-      "Hi Vinayak Stationery! I would like to enquire about Cosmetics, Perfumes & Personal Care items.",
+      "Hi Vinayak Stationery! I would like to enquire about Cosmetics & Personal Care items.",
   },
   {
-    id: "toys-craft",
-    title: "Toys, Board Games & Art Craft",
-    category: "Toys, Games & More",
-    tag: "Play & Creativity",
+    id: "toys-lifestyle",
+    title: "Toys, Imitation Jewellery & Sports",
+    category: "Toys & Lifestyle",
+    tag: "Play, Style & Active",
     description:
-      "Family game-night classics, creative school project kits, and hands-on art sets for young learners and hobbyists.",
+      "Board games (Monopoly, Sequence, Uno), RC cars & art craft kits alongside everyday imitation jewellery, hair accessories, cricket & badminton gear.",
     highlights: [
-      "Monopoly, Sequence & Uno",
-      "RC cars & educational toys",
-      "Madhubani & Warli art craft kits",
-      "Drawing, origami & school craft supplies",
+      "Board games (Monopoly, Sequence, Uno) & RC cars",
+      "Madhubani, Warli & school art craft kits",
+      "Everyday imitation jewellery & hair accessories",
+      "Cricket, badminton & indoor sports items",
     ],
-    image: "/images/toys-craft.jpg",
-    imageAlt:
-      "Board games, educational toys, and art and craft kits available at Vinayak Stationery and Gifts Shop",
+    surfaceBg: "#F0EFF6",
+    badgeBg: "#E3E1F0",
+    illustration: "toys",
     whatsappPrompt:
-      "Hi Vinayak Stationery! I would like to check availability for Toys, Board Games & Art Craft kits.",
-  },
-  {
-    id: "stationery-xerox",
-    title: "School, Office Stationery & Xerox",
-    category: "Stationery & Xerox",
-    tag: "Everyday Essentials",
-    description:
-      "Everything students, professionals, and offices rely on—paired with crisp, fast B&W and Colour Xerox right at our Sector 14 counter.",
-    highlights: [
-      "Notebooks, registers & spiral pads",
-      "Gel & fountain pens, files & exam boards",
-      "Oreva scientific calculators",
-      "B&W and Colour Xerox services",
-    ],
-    image: "/images/stationery-calculators.jpg",
-    imageAlt:
-      "Oreva OR-240MS scientific calculators, notebooks, registers and stationery shelves at Vinayak Stationery and Gifts Shop",
-    whatsappPrompt:
-      "Hi Vinayak Stationery! I would like to enquire about School/Office Stationery or Xerox services.",
-  },
-  {
-    id: "jewellery-sports",
-    title: "Imitation Jewellery & Sports Items",
-    category: "Toys, Games & More",
-    tag: "Accessories & Active",
-    description:
-      "Versatile everyday imitation jewellery and hair accessories alongside neighbourhood favourites for outdoor and indoor play.",
-    highlights: [
-      "Everyday imitation jewellery",
-      "Clips, bands & hair accessories",
-      "Cricket & badminton gear",
-      "Indoor sports essentials",
-    ],
-    editorialKind: "jewellery-sports",
-    whatsappPrompt:
-      "Hi Vinayak Stationery! I would like to check Imitation Jewellery & Sports Items.",
+      "Hi Vinayak Stationery! I would like to check Toys, Imitation Jewellery or Sports items.",
   },
 ];
 
@@ -166,7 +151,7 @@ export const CUSTOMER_REVIEWS: CustomerReview[] = [
     author: "Sneha Kulkarni",
     context: "Sector 14, Kopar Khairane",
     quote:
-      "My go-to store in Sector 14 for everything from kids' school registers and art craft kits to last-minute birthday gifts and Bella Vita perfumes. Always polite and well-stocked.",
+      "My trusted store in Sector 14 for kids' school registers, Madhubani craft kits, birthday return gifts, and Bella Vita perfumes. Always polite and well-stocked.",
     rating: 5,
   },
   {
@@ -174,7 +159,7 @@ export const CUSTOMER_REVIEWS: CustomerReview[] = [
     author: "Rohan Deshmukh",
     context: "Local Resident • Navi Mumbai",
     quote:
-      "Honest pricing and super helpful staff. Whether I need urgent colour Xerox, an Oreva calculator, or a board game like Sequence for family night, they have it ready under one roof.",
+      "Honest pricing and quick service. Whether I need urgent colour Xerox, an Oreva calculator, or Sequence for family game night, everything is under one roof.",
     rating: 5,
   },
   {
@@ -182,7 +167,7 @@ export const CUSTOMER_REVIEWS: CustomerReview[] = [
     author: "Priya Nair",
     context: "Verified Neighbourhood Shopper",
     quote:
-      "Sent my stationery and cosmetics list on WhatsApp and got quick confirmation with free local delivery right to my building. Truly deserves every bit of their 5-star rating!",
+      "Sent my stationery and personal care list on WhatsApp and received quick confirmation with free local delivery right to my doorstep. Deserves all 5 stars!",
     rating: 5,
   },
 ];
