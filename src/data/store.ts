@@ -2,7 +2,7 @@ export const STORE_INFO = {
   name: "Vinayak Stationery and Gifts Shop",
   shortName: "Vinayak Stationery & Gifts",
   brandTitle: "VINAYAK",
-  brandSubtitle: "STATIONERY • GIFTS • CARE",
+  brandSubtitle: "STATIONERY & GIFTS SHOP",
   rating: "5.0",
   reviewCount: "266+ Reviews on Google",
   address:
