@@ -1,4 +1,3 @@
-import Collections from "@/components/Collections";
 import DoodlePattern from "@/components/DoodlePattern";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import Footer from "@/components/Footer";
@@ -17,7 +16,6 @@ export default function HomePage() {
       <Header />
       <main className="relative z-10 flex-1">
         <Hero />
-        <Collections />
         <QuickListProvider>
           <ProductCatalog />
           <QuickListBuilder />

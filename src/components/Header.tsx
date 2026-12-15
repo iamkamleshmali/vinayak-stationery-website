@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Menu, MessageCircle, Star, X } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
@@ -7,11 +8,10 @@ import WhatsAppLink from "@/components/WhatsAppLink";
 import { STORE_INFO } from "@/data/store";
 
 const NAV_LINKS = [
-  { label: "Collections", href: "#collections" },
-  { label: "Products", href: "#products" },
-  { label: "Quick Order", href: "#quick-order" },
-  { label: "Reviews", href: "#reviews" },
-  { label: "Visit Store", href: "#visit-store" },
+  { label: "Products", href: "/#products" },
+  { label: "Quick Order", href: "/#quick-order" },
+  { label: "Reviews", href: "/#reviews" },
+  { label: "Visit Store", href: "/#visit-store" },
 ];
 
 export default function Header() {
@@ -21,13 +21,13 @@ export default function Header() {
     <header className="sticky top-0 z-40 border-b border-[#E6E0D6]/90 bg-[#FAF8F5]/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         {/* Left: Custom SVG Brand Logo */}
-        <a
-          href="#"
+        <Link
+          href="/"
           className="inline-flex min-h-[44px] items-center rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B3B36]"
           aria-label={STORE_INFO.name}
         >
           <BrandLogo />
-        </a>
+        </Link>
 
         {/* Center: Smooth Scroll Navigation */}
         <nav
@@ -35,20 +35,20 @@ export default function Header() {
           className="hidden items-center gap-7 lg:flex"
         >
           {NAV_LINKS.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="relative inline-flex min-h-[44px] items-center text-sm font-semibold text-[#2E3A37] transition-colors hover:text-[#1B3B36] after:absolute after:bottom-2 after:left-0 after:h-[2px] after:w-0 after:bg-[#C88A4B] after:transition-all hover:after:w-full"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         {/* Right: Rating Badge + Primary WhatsApp CTA + Mobile Menu */}
         <div className="flex items-center gap-2.5">
-          <a
-            href="#reviews"
+          <Link
+            href="/#reviews"
             className="hidden min-h-[44px] items-center gap-1.5 rounded-full border border-[#E6E0D6] bg-[#F7EFE6] px-3.5 py-2 text-xs font-bold text-[#1B3B36] transition-colors hover:border-[#C88A4B] sm:inline-flex"
             aria-label="5.0 star rating from 266 plus Google reviews"
           >
@@ -58,7 +58,7 @@ export default function Header() {
             />
             <span className="text-[#9A652A]">5.0 ★</span>
             <span>(266+)</span>
-          </a>
+          </Link>
 
           <WhatsAppLink
             href={STORE_INFO.whatsappBase}
@@ -93,14 +93,14 @@ export default function Header() {
         >
           <div className="flex flex-col space-y-1">
             {NAV_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex min-h-[44px] items-center rounded-xl px-3 py-2 text-sm font-semibold text-[#1B3B36] transition-colors hover:bg-[#F7EFE6]"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
         </nav>
