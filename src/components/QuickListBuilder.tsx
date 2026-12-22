@@ -93,20 +93,20 @@ export default function QuickListBuilder() {
   return (
     <section
       id="quick-order"
-      className="relative z-10 scroll-mt-20 bg-[#1B3B36] py-16 text-[#FAF8F5] sm:py-20 lg:py-24"
+      className="relative z-10 scroll-mt-20 border-b-[3px] border-[#111111] bg-[#82B1FF] py-16 text-[#111111] sm:py-20"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C88A4B]/50 bg-[#C88A4B]/15 px-3.5 py-1.5 text-xs font-semibold tracking-[0.14em] text-[#F5D3A8] uppercase">
+            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#FFE55C] px-4 py-1.5 font-mono text-xs font-extrabold tracking-wider text-[#111111] uppercase shadow-[2px_2px_0px_#111111]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               WhatsApp Quick-List Builder
             </span>
-            <h2 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Skip the Wait—Send Your Item List on WhatsApp.
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
+              Skip the Wait — Send Your Item List on WhatsApp.
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#E6E0D6] sm:text-base">
-              Write what you need below and send your list directly to our shop
+            <p className="mx-auto mt-3 max-w-2xl text-sm font-semibold leading-relaxed text-[#111111] sm:text-base">
+              Write what you need below and send your note directly to our shop
               WhatsApp for quick price &amp; stock confirmation or free local
               home delivery in Kopar Khairane.
             </p>
@@ -114,19 +114,16 @@ export default function QuickListBuilder() {
         </Reveal>
 
         <Reveal delayMs={100}>
-          <div className="relative mt-10 overflow-hidden rounded-2xl border border-[#E6E0D6] bg-[#FAF8F5] text-[#1C2523] shadow-2xl">
-            {/* Notepad Top Header */}
-            <div className="flex items-center justify-between border-b border-[#E6E0D6] bg-[#F7EFE6] px-5 py-3.5 sm:px-8">
+          <div className="relative mt-10 overflow-hidden rounded-2xl border-[3px] border-[#111111] bg-[#FFFDF5] text-[#111111] shadow-[6px_6px_0px_#111111]">
+            {/* Zine Notepad Top Header */}
+            <div className="flex items-center justify-between border-b-[3px] border-[#111111] bg-[#FFE55C] px-5 py-3.5 sm:px-8">
               <div className="flex items-center gap-2.5">
-                <ClipboardList
-                  className="h-4 w-4 text-[#9A652A]"
-                  aria-hidden="true"
-                />
-                <span className="font-serif text-sm font-semibold text-[#1B3B36] sm:text-base">
+                <ClipboardList className="h-5 w-5 text-[#111111]" aria-hidden="true" />
+                <span className="text-sm font-extrabold tracking-tight text-[#111111] uppercase sm:text-base">
                   My Shopping &amp; Print Note
                 </span>
               </div>
-              <span className="text-xs font-semibold text-[#3F4A47]">
+              <span className="rounded-md border-2 border-[#111111] bg-white px-2.5 py-0.5 font-mono text-xs font-bold text-[#111111]">
                 {STORE_INFO.shortName}
               </span>
             </div>
@@ -154,16 +151,16 @@ export default function QuickListBuilder() {
                 <div className="mb-2 flex items-center justify-between">
                   <label
                     htmlFor="quick-list-items"
-                    className="block text-xs font-bold tracking-wider text-[#1B3B36] uppercase"
+                    className="block font-mono text-xs font-extrabold tracking-wider text-[#111111] uppercase"
                   >
-                    Your Item List <span className="text-[#9A652A]">*</span>
+                    Your Item List <span className="text-[#D32F2F]">*</span>
                   </label>
-                  <span className="text-xs font-medium text-[#4A5552]">
+                  <span className="font-mono text-xs font-bold text-[#333333]">
                     {items.length} / {MAX_ITEMS_LENGTH}
                   </span>
                 </div>
 
-                <div className="relative rounded-xl border border-[#E6E0D6] bg-white p-1 focus-within:border-[#1B3B36] focus-within:ring-2 focus-within:ring-[#1B3B36]/20">
+                <div className="relative rounded-xl border-2 border-[#111111] bg-white p-1 shadow-[3px_3px_0px_#111111] focus-within:ring-2 focus-within:ring-[#111111]">
                   <textarea
                     id="quick-list-items"
                     rows={4}
@@ -176,7 +173,7 @@ export default function QuickListBuilder() {
                     placeholder="Write your items here... (e.g., 2 A4 registers, 1 birthday gift wrap, Bella Vita perfume, Colour Xerox)"
                     aria-invalid={Boolean(error)}
                     aria-describedby={error ? "quick-list-error" : undefined}
-                    className="notepad-lines w-full resize-y rounded-lg bg-transparent px-4 py-1 text-sm text-[#1C2523] placeholder:text-[#66706D] focus:outline-none sm:text-base"
+                    className="notepad-lines w-full resize-y rounded-lg bg-transparent px-4 py-1 text-sm font-semibold text-[#111111] placeholder:text-[#666666] focus:outline-none sm:text-base"
                   />
                 </div>
 
@@ -184,7 +181,7 @@ export default function QuickListBuilder() {
                   <p
                     id="quick-list-error"
                     role="alert"
-                    className="mt-2 text-xs font-semibold text-[#B91C1C]"
+                    className="mt-2 inline-block rounded-lg border-2 border-[#111111] bg-[#FF8A80] px-3 py-1 text-xs font-extrabold text-[#111111]"
                   >
                     {error}
                   </p>
@@ -196,12 +193,10 @@ export default function QuickListBuilder() {
                 <div className="md:col-span-5">
                   <label
                     htmlFor="quick-list-name"
-                    className="mb-2 block text-xs font-bold tracking-wider text-[#1B3B36] uppercase"
+                    className="mb-2 block font-mono text-xs font-extrabold tracking-wider text-[#111111] uppercase"
                   >
                     Your Name{" "}
-                    <span className="font-medium text-[#5C6663]">
-                      (Optional)
-                    </span>
+                    <span className="font-bold text-[#555555]">(Optional)</span>
                   </label>
                   <input
                     id="quick-list-name"
@@ -210,12 +205,12 @@ export default function QuickListBuilder() {
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="e.g., Aditi / Sector 14"
-                    className="min-h-[44px] w-full rounded-xl border border-[#E6E0D6] bg-white px-4 py-2.5 text-sm text-[#1C2523] placeholder:text-[#66706D] focus:border-[#1B3B36] focus:outline-none focus:ring-2 focus:ring-[#1B3B36]/20"
+                    className="min-h-[44px] w-full rounded-xl border-2 border-[#111111] bg-white px-4 py-2.5 text-sm font-semibold text-[#111111] placeholder:text-[#666666] shadow-[2px_2px_0px_#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]"
                   />
                 </div>
 
                 <div className="md:col-span-7">
-                  <span className="mb-2 block text-xs font-bold tracking-wider text-[#1B3B36] uppercase">
+                  <span className="mb-2 block font-mono text-xs font-extrabold tracking-wider text-[#111111] uppercase">
                     Order Preference
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -227,10 +222,10 @@ export default function QuickListBuilder() {
                           type="button"
                           onClick={() => setPreference(option)}
                           aria-pressed={selected}
-                          className={`inline-flex min-h-[44px] items-center rounded-full px-4 py-2 text-xs font-semibold transition-all duration-150 ${
+                          className={`inline-flex min-h-[44px] items-center rounded-full border-2 border-[#111111] px-4 py-2 text-xs font-extrabold transition-all duration-150 ${
                             selected
-                              ? "bg-[#1B3B36] text-white shadow-xs"
-                              : "border border-[#E6E0D6] bg-white text-[#1B3B36] hover:border-[#C88A4B] hover:bg-[#F7EFE6]"
+                              ? "bg-[#111111] text-[#FFE55C] shadow-[2px_2px_0px_#FFE55C]"
+                              : "bg-white text-[#111111] shadow-[2px_2px_0px_#111111] hover:bg-[#FFE55C]"
                           }`}
                         >
                           {option}
@@ -242,12 +237,9 @@ export default function QuickListBuilder() {
               </div>
 
               {/* Submit CTA & Spam Protection Note */}
-              <div className="mt-7 flex flex-col items-center justify-between gap-4 border-t border-[#E6E0D6] pt-6 sm:flex-row">
-                <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#3F4A47]">
-                  <ShieldCheck
-                    className="h-4 w-4 shrink-0 text-[#15803D]"
-                    aria-hidden="true"
-                  />
+              <div className="mt-7 flex flex-col items-center justify-between gap-4 border-t-2 border-dashed border-[#111111]/30 pt-6 sm:flex-row">
+                <p className="inline-flex items-center gap-2 text-xs font-bold text-[#111111]">
+                  <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>
                     Opens WhatsApp directly with your formatted note. No account
                     needed.
@@ -257,12 +249,9 @@ export default function QuickListBuilder() {
                 <button
                   type="submit"
                   disabled={cooldownActive}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-[#15803D] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#166534] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:text-base"
+                  className="nb-press inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl border-[3px] border-[#111111] bg-[#69F0AE] px-6 py-3 text-sm font-extrabold text-[#111111] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:text-base"
                 >
-                  <MessageCircle
-                    className="h-5 w-5 shrink-0"
-                    aria-hidden="true"
-                  />
+                  <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
                   <span>Send List to {STORE_INFO.phoneDisplay}</span>
                 </button>
               </div>

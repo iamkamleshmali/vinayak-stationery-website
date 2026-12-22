@@ -26,19 +26,19 @@ export default function CookieConsent() {
     <aside
       role="dialog"
       aria-label="Cookie consent notice"
-      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-xl rounded-2xl border border-[#E6E0D6] bg-[#FAF8F5]/95 p-4 shadow-xl backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-auto sm:p-5"
+      className="fixed bottom-20 left-4 right-4 z-50 mx-auto max-w-xl rounded-2xl border-[3px] border-[#111111] bg-[#FFFDF5] p-4 shadow-[6px_6px_0px_#111111] sm:left-6 sm:right-auto sm:p-5 md:bottom-6"
     >
       <div className="flex items-start gap-3">
-        <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F7EFE6] text-[#9A652A]">
+        <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-[#111111] bg-[#FFE55C] text-[#111111]">
           <Cookie className="h-4 w-4" aria-hidden="true" />
         </span>
         <div className="flex-1">
-          <p className="text-xs leading-relaxed text-[#2D3835] sm:text-sm">
+          <p className="text-xs font-semibold leading-relaxed text-[#111111] sm:text-sm">
             We use essential storage for your preferences and optional
             privacy-friendly analytics to improve our store experience.{" "}
             <Link
               href="/privacy-policy"
-              className="font-semibold text-[#1B3B36] underline underline-offset-2 hover:text-[#9A652A]"
+              className="font-extrabold text-[#111111] underline decoration-2 underline-offset-2 hover:bg-[#FFE55C]"
             >
               Privacy Policy
             </Link>
@@ -49,14 +49,14 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={() => handleDecision("accepted")}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#1B3B36] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#132B27]"
+              className="nb-press inline-flex min-h-[44px] items-center justify-center rounded-xl border-2 border-[#111111] bg-[#69F0AE] px-5 py-2 text-xs font-extrabold text-[#111111]"
             >
               Accept
             </button>
             <button
               type="button"
               onClick={() => handleDecision("declined")}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#E6E0D6] bg-white px-5 py-2 text-xs font-semibold text-[#1B3B36] transition-colors hover:bg-[#F7EFE6]"
+              className="nb-press inline-flex min-h-[44px] items-center justify-center rounded-xl border-2 border-[#111111] bg-white px-5 py-2 text-xs font-extrabold text-[#111111]"
             >
               Decline
             </button>

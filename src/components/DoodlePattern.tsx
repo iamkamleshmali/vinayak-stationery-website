@@ -2,9 +2,9 @@ export default function DoodlePattern() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-[0.04]"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-[0.035]"
     >
-      <svg className="h-full w-full text-[#1B3B36]" xmlns="http://www.w3.org/2000/svg">
+      <svg className="h-full w-full text-[#111111]" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern
             id="vinayak-stationery-doodles"

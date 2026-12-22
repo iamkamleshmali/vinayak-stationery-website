@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useMemo,
   useState,
   type ReactNode,
 } from "react";
@@ -13,6 +14,7 @@ interface QuickListContextValue {
   setItemsText: (value: string) => void;
   addItem: (itemName: string) => void;
   lastAddedItem: string | null;
+  itemCount: number;
 }
 
 const QuickListContext = createContext<QuickListContextValue | null>(null);
@@ -45,9 +47,18 @@ export function QuickListProvider({ children }: { children: ReactNode }) {
     }, 3000);
   }, []);
 
+  const itemCount = useMemo(
+    () =>
+      itemsText
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean).length,
+    [itemsText]
+  );
+
   return (
     <QuickListContext.Provider
-      value={{ itemsText, setItemsText, addItem, lastAddedItem }}
+      value={{ itemsText, setItemsText, addItem, lastAddedItem, itemCount }}
     >
       {children}
     </QuickListContext.Provider>

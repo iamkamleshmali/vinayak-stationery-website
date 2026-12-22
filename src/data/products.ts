@@ -28,24 +28,24 @@ export const CATEGORY_THEME: Record<
   { surfaceBg: string; pillBg: string; pillText: string }
 > = {
   Stationery: {
-    surfaceBg: "#EEF3F0",
-    pillBg: "#DFEAE3",
-    pillText: "#1B3B36",
+    surfaceBg: "#FFFDF5",
+    pillBg: "#FFE55C",
+    pillText: "#111111",
   },
   Gifts: {
-    surfaceBg: "#F7EFE6",
-    pillBg: "#EFE1D0",
-    pillText: "#1B3B36",
+    surfaceBg: "#FFFDF5",
+    pillBg: "#FF8A80",
+    pillText: "#111111",
   },
   Cosmetics: {
-    surfaceBg: "#F9ECEB",
-    pillBg: "#F2DCDA",
-    pillText: "#1B3B36",
+    surfaceBg: "#FFFDF5",
+    pillBg: "#69F0AE",
+    pillText: "#111111",
   },
   Games: {
-    surfaceBg: "#F0EFF6",
-    pillBg: "#E3E1F0",
-    pillText: "#1B3B36",
+    surfaceBg: "#FFFDF5",
+    pillBg: "#82B1FF",
+    pillText: "#111111",
   },
 };
 
