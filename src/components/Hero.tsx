@@ -8,6 +8,7 @@ import {
   Truck,
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import StoreStatusBadge from "@/components/StoreStatusBadge";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import { STORE_INFO } from "@/data/store";
 
@@ -23,23 +24,27 @@ export default function Hero() {
     <section className="relative overflow-hidden border-b-[3px] border-[#111111] py-12 sm:py-16 lg:py-20">
       <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
         <Reveal>
-          {/* Rating Trust Sticker */}
-          <a
-            href={STORE_INFO.reviewsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nb-press inline-flex min-h-[44px] -rotate-1 items-center gap-2 rounded-full border-2 border-[#111111] bg-[#FFE55C] px-4 py-2 font-mono text-xs font-bold text-[#111111] sm:text-sm"
-          >
-            <span className="inline-flex items-center gap-1">
-              <Star
-                className="h-4 w-4 fill-[#111111] text-[#111111]"
-                aria-hidden="true"
-              />
-              5.0 ★
-            </span>
-            <span>•</span>
-            <span>266+ REVIEWS • SECTOR 14, KOPAR KHAIRANE</span>
-          </a>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {/* Rating Trust Sticker */}
+            <a
+              href={STORE_INFO.reviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nb-press inline-flex min-h-[44px] -rotate-1 items-center gap-2 rounded-full border-2 border-[#111111] bg-[#FFE55C] px-4 py-2 font-mono text-xs font-bold text-[#111111] sm:text-sm"
+            >
+              <span className="inline-flex items-center gap-1">
+                <Star
+                  className="h-4 w-4 fill-[#111111] text-[#111111]"
+                  aria-hidden="true"
+                />
+                5.0 ★
+              </span>
+              <span>•</span>
+              <span>266+ REVIEWS • SECTOR 14, KOPAR KHAIRANE</span>
+            </a>
+
+            <StoreStatusBadge />
+          </div>
         </Reveal>
 
         <Reveal delayMs={80}>

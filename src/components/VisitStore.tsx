@@ -13,6 +13,7 @@ import {
   Phone,
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import StoreStatusBadge from "@/components/StoreStatusBadge";
 import { STORE_INFO } from "@/data/store";
 
 export default function VisitStore() {
@@ -166,6 +167,9 @@ export default function VisitStore() {
                     <p className="mt-0.5 text-sm font-extrabold text-[#111111] sm:text-base">
                       {STORE_INFO.hours}
                     </p>
+                    <div className="mt-2">
+                      <StoreStatusBadge />
+                    </div>
                   </div>
                 </div>
               </div>

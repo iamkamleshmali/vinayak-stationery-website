@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import {
+  ArrowUpDown,
   CheckCircle2,
   Eye,
   MessageCircle,
@@ -24,6 +25,19 @@ import {
 import { buildWhatsAppUrl } from "@/data/store";
 
 type FilterOption = "All" | ProductCategory;
+type QuickSortOption = "all" | "bestsellers" | "popular" | "new" | "az";
+
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://vinayak-stationery-gift-shop.vercel.app";
+
+const QUICK_SORT_OPTIONS: { id: QuickSortOption; label: string }[] = [
+  { id: "all", label: "All Items" },
+  { id: "bestsellers", label: "Bestsellers" },
+  { id: "popular", label: "Popular" },
+  { id: "new", label: "New" },
+  { id: "az", label: "A–Z" },
+];
 
 const BADGE_STYLES: Record<ProductBadge, string> = {
   Bestseller: "bg-[#111111] text-[#FFE55C]",
@@ -34,6 +48,7 @@ const BADGE_STYLES: Record<ProductBadge, string> = {
 
 export default function ProductCatalog() {
   const [selectedCategory, setSelectedCategory] = useState<FilterOption>("All");
+  const [quickSort, setQuickSort] = useState<QuickSortOption>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeProduct, setActiveProduct] = useState<CatalogProduct | null>(
     null
@@ -56,10 +71,21 @@ export default function ProductCatalog() {
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return PRODUCTS.filter((product) => {
+    const list = PRODUCTS.filter((product) => {
       const matchesCategory =
         selectedCategory === "All" || product.category === selectedCategory;
       if (!matchesCategory) return false;
+
+      if (quickSort === "bestsellers" && product.badge !== "Bestseller") {
+        return false;
+      }
+      if (quickSort === "popular" && product.badge !== "Popular") {
+        return false;
+      }
+      if (quickSort === "new" && product.badge !== "New") {
+        return false;
+      }
+
       if (!q) return true;
       return (
         product.name.toLowerCase().includes(q) ||
@@ -68,7 +94,12 @@ export default function ProductCatalog() {
         product.brandsAvailable.some((b) => b.toLowerCase().includes(q))
       );
     });
-  }, [selectedCategory, searchQuery]);
+
+    if (quickSort === "az") {
+      return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    return list;
+  }, [selectedCategory, quickSort, searchQuery]);
 
   function handleAddedToast(name: string) {
     setToastProduct(name);
@@ -99,7 +130,7 @@ export default function ProductCatalog() {
               <p className="mt-2.5 text-base font-medium text-[#222222]">
                 Search by product, brand, or category. Tap{" "}
                 <strong>Details</strong> to add to your Quick-List or{" "}
-                <strong>Order</strong> directly on WhatsApp.
+                <strong>Ask on WhatsApp</strong> with the product photo.
               </p>
             </div>
 
@@ -184,6 +215,38 @@ export default function ProductCatalog() {
           </div>
         </div>
 
+        {/* Compact Quick Filter / Sort Bar */}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold tracking-wider text-[#111111] uppercase">
+              <ArrowUpDown className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Filter / Sort:</span>
+            </span>
+            {QUICK_SORT_OPTIONS.map((opt) => {
+              const active = quickSort === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setQuickSort(opt.id)}
+                  className={`inline-flex min-h-[36px] items-center rounded-lg border-2 border-[#111111] px-3 py-1 font-mono text-xs font-bold transition-all ${
+                    active
+                      ? "bg-[#111111] text-[#FFE55C] shadow-[2px_2px_0px_#FFE55C]"
+                      : "bg-white text-[#111111] shadow-[2px_2px_0px_#111111] hover:bg-[#FFE55C]"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <span className="font-mono text-xs font-bold text-[#333333]">
+            Showing {filteredProducts.length} of {PRODUCTS.length} items
+          </span>
+        </div>
+
         {/* Added-to-Quick-List Feedback Banner */}
         {toastProduct && (
           <div
@@ -200,7 +263,7 @@ export default function ProductCatalog() {
               href="#quick-order"
               className="nb-press inline-flex min-h-[38px] items-center rounded-xl border-2 border-[#111111] bg-[#FFFDF5] px-4 py-1.5 text-xs font-extrabold text-[#111111]"
             >
-              View &amp; Send List ↓
+              View &amp; Send List ↑
             </a>
           </div>
         )}
@@ -219,6 +282,7 @@ export default function ProductCatalog() {
               type="button"
               onClick={() => {
                 setSelectedCategory("All");
+                setQuickSort("all");
                 setSearchQuery("");
               }}
               className="nb-press mt-5 inline-flex min-h-[44px] items-center rounded-xl border-2 border-[#111111] bg-[#FFE55C] px-6 py-2.5 text-sm font-extrabold text-[#111111]"
@@ -230,8 +294,9 @@ export default function ProductCatalog() {
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredProducts.map((product) => {
               const theme = CATEGORY_THEME[product.category];
+              const productImageUrl = `${SITE_URL}${product.image}`;
               const orderHref = buildWhatsAppUrl(
-                `Hi Vinayak Stationery! I would like to order or check price for: ${product.name} (${product.priceLabel}).`
+                `Hi Vinayak Stationery! Please share price & availability for:\n*${product.name}* (${product.category})\nPhoto: ${productImageUrl}`
               );
 
               return (
@@ -281,20 +346,11 @@ export default function ProductCatalog() {
                     </div>
 
                     <div className="mt-5 border-t-2 border-dashed border-[#111111]/30 pt-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-block rounded-lg border-2 border-[#111111] bg-[#FFE55C] px-3 py-1 font-mono text-sm font-extrabold text-[#111111] shadow-[2px_2px_0px_#111111]">
-                          {product.priceLabel}
-                        </span>
-                        <span className="font-mono text-[11px] font-bold text-[#333333]">
-                          Varies by brand
-                        </span>
-                      </div>
-
-                      <div className="mt-4 grid grid-cols-2 gap-2.5">
+                      <div className="grid grid-cols-5 gap-2.5">
                         <button
                           type="button"
                           onClick={() => setActiveProduct(product)}
-                          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border-2 border-[#111111] bg-[#FFFDF5] px-3 py-2 text-xs font-extrabold text-[#111111] shadow-[2px_2px_0px_#111111] transition-all hover:bg-[#FFE55C] active:translate-x-[1px] active:translate-y-[1px] sm:text-sm"
+                          className="col-span-2 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border-2 border-[#111111] bg-[#FFFDF5] px-3 py-2 text-xs font-extrabold text-[#111111] shadow-[2px_2px_0px_#111111] transition-all hover:bg-[#FFE55C] active:translate-x-[1px] active:translate-y-[1px] sm:text-sm"
                         >
                           <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
                           <span>Details</span>
@@ -303,13 +359,13 @@ export default function ProductCatalog() {
                         <WhatsAppLink
                           href={orderHref}
                           trackingSource={`catalog_order_${product.slug}`}
-                          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border-2 border-[#111111] bg-[#69F0AE] px-3 py-2 text-xs font-extrabold text-[#111111] shadow-[2px_2px_0px_#111111] transition-all hover:bg-[#4ADE80] active:translate-x-[1px] active:translate-y-[1px] sm:text-sm"
+                          className="col-span-3 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border-2 border-[#111111] bg-[#69F0AE] px-3 py-2 text-xs font-extrabold text-[#111111] shadow-[2px_2px_0px_#111111] transition-all hover:bg-[#4ADE80] active:translate-x-[1px] active:translate-y-[1px] sm:text-sm"
                         >
                           <MessageCircle
                             className="h-4 w-4 shrink-0"
                             aria-hidden="true"
                           />
-                          <span>Order</span>
+                          <span>Ask on WhatsApp</span>
                         </WhatsAppLink>
                       </div>
                     </div>

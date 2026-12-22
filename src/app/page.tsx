@@ -1,3 +1,4 @@
+import BulkOrderBanner from "@/components/BulkOrderBanner";
 import DoodlePattern from "@/components/DoodlePattern";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import Footer from "@/components/Footer";
@@ -20,8 +21,9 @@ export default function HomePage() {
       <QuickListProvider>
         <main className="relative z-10 flex-1">
           <Hero />
-          <ProductCatalog />
           <QuickListBuilder />
+          <ProductCatalog />
+          <BulkOrderBanner />
           <Reviews />
           <VisitStore />
         </main>

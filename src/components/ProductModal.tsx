@@ -8,6 +8,10 @@ import { useQuickList } from "@/components/QuickListContext";
 import { CATEGORY_THEME, type CatalogProduct } from "@/data/products";
 import { buildWhatsAppUrl } from "@/data/store";
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://vinayak-stationery-gift-shop.vercel.app";
+
 interface ProductModalProps {
   product: CatalogProduct | null;
   onClose: () => void;
@@ -48,8 +52,9 @@ export default function ProductModal({
   if (!product) return null;
 
   const theme = CATEGORY_THEME[product.category];
+  const productImageUrl = `${SITE_URL}${product.image}`;
   const whatsappHref = buildWhatsAppUrl(
-    `Hi Vinayak Stationery! Please share exact price and availability for: ${product.name} (${product.priceLabel}).`
+    `Hi Vinayak Stationery! Please share price & availability for:\n*${product.name}* (${product.category})\nPhoto: ${productImageUrl}`
   );
 
   function handleAddQuickList() {
@@ -108,21 +113,16 @@ export default function ProductModal({
 
         {/* Modal Body */}
         <div className="p-6 sm:p-8">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
             <h3
               id="product-modal-title"
               className="text-2xl font-extrabold text-[#111111] sm:text-3xl"
             >
               {product.name}
             </h3>
-            <div className="shrink-0 sm:text-right">
-              <span className="inline-block rounded-lg border-2 border-[#111111] bg-[#FFE55C] px-4 py-1.5 font-mono text-sm font-extrabold text-[#111111] shadow-[2px_2px_0px_#111111]">
-                {product.priceLabel}
-              </span>
-              <p className="mt-1.5 font-mono text-[11px] font-bold text-[#444444]">
-                Prices vary by brand &amp; size
-              </p>
-            </div>
+            <span className="inline-block shrink-0 rounded-lg border-2 border-[#111111] bg-[#FFE55C] px-3 py-1 font-mono text-xs font-extrabold text-[#111111] shadow-[2px_2px_0px_#111111]">
+              Ask Price on WhatsApp
+            </span>
           </div>
 
           <p className="mt-3 text-sm font-medium leading-relaxed text-[#222222] sm:text-base">
@@ -175,7 +175,7 @@ export default function ProductModal({
               className="nb-press inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#111111] bg-[#69F0AE] px-5 py-3 text-sm font-extrabold text-[#111111]"
             >
               <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Ask Exact Price / Order on WhatsApp</span>
+              <span>Ask Price on WhatsApp</span>
             </WhatsAppLink>
 
             <button
