@@ -39,7 +39,7 @@ export default function Footer() {
 
             <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold text-[#FFE55C]">
               <Link
-                href="/#products"
+                href="/products"
                 className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-white hover:underline"
               >
                 Products

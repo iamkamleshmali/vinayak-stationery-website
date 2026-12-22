@@ -22,7 +22,7 @@ export default function HomePage() {
         <main className="relative z-10 flex-1">
           <Hero />
           <QuickListBuilder />
-          <ProductCatalog />
+          <ProductCatalog mode="preview" />
           <BulkOrderBanner />
           <Reviews />
           <VisitStore />

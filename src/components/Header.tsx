@@ -9,7 +9,7 @@ import { STORE_INFO } from "@/data/store";
 
 const NAV_LINKS = [
   { label: "Quick Order", href: "/#quick-order" },
-  { label: "Products", href: "/#products" },
+  { label: "Products", href: "/products" },
   { label: "Reviews", href: "/#reviews" },
   { label: "Visit Store", href: "/#visit-store" },
 ];

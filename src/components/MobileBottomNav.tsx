@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ClipboardList, Home, MessageCircle, ShoppingBag } from "lucide-react";
 import { useQuickList } from "@/components/QuickListContext";
 import WhatsAppLink from "@/components/WhatsAppLink";
@@ -7,18 +9,21 @@ import { STORE_INFO } from "@/data/store";
 
 export default function MobileBottomNav() {
   const { itemCount } = useQuickList();
+  const router = useRouter();
 
   function handleQuickListClick() {
     const section = document.getElementById("quick-order");
     if (section) {
       section.scrollIntoView({ behavior: "smooth" });
+      const input = document.getElementById("quick-list-items");
+      if (input instanceof HTMLTextAreaElement) {
+        setTimeout(() => {
+          input.focus({ preventScroll: true });
+        }, 350);
+      }
+      return;
     }
-    const input = document.getElementById("quick-list-items");
-    if (input instanceof HTMLTextAreaElement) {
-      setTimeout(() => {
-        input.focus({ preventScroll: true });
-      }, 350);
-    }
+    router.push("/#quick-order");
   }
 
   return (
@@ -27,21 +32,21 @@ export default function MobileBottomNav() {
       className="fixed inset-x-0 bottom-0 z-40 border-t-[3px] border-[#111111] bg-[#FFFDF5] px-2 py-2 shadow-[0px_-4px_0px_#111111] md:hidden"
     >
       <div className="mx-auto grid max-w-md grid-cols-4 gap-1.5">
-        <a
-          href="#top"
+        <Link
+          href="/"
           className="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl border-2 border-transparent px-1 py-1 text-[11px] font-extrabold text-[#111111] active:border-[#111111] active:bg-[#FFE55C]"
         >
           <Home className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Home</span>
-        </a>
+        </Link>
 
-        <a
-          href="#products"
+        <Link
+          href="/products"
           className="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl border-2 border-transparent px-1 py-1 text-[11px] font-extrabold text-[#111111] active:border-[#111111] active:bg-[#FF8A80]"
         >
           <ShoppingBag className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Products</span>
-        </a>
+        </Link>
 
         <button
           type="button"
