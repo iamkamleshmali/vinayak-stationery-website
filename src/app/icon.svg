@@ -1,62 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  {/* Warm Ivory rounded square tile for crisp 16x16 and 32x32 tab visibility */}
-  <rect width="64" height="64" rx="16" fill="#FAF8F5" />
-  <rect x="2.5" y="2.5" width="59" height="59" rx="14" stroke="#1B3B36" strokeWidth="3" />
+  <!-- Neo-Brutalist yellow zine tile with crisp #111111 border -->
+  <rect width="64" height="64" rx="14" fill="#FFE55C" />
+  <rect x="2.5" y="2.5" width="59" height="59" rx="12" stroke="#111111" strokeWidth="4" />
 
-  {/* Simplified open book base on left */}
+  <!-- Open notebook -->
   <path
-    d="M10 26C15 24 21 24.8 25 27.5V48C21 45.8 15 45.2 10 47V26Z"
-    fill="#FFFFFF"
-    stroke="#1B3B36"
-    strokeWidth="2.8"
+    d="M11 26.5C16 24.2 22.5 25 27 28V48C22.5 45.4 16 45 11 47V26.5Z"
+    fill="#FFFDF5"
+    stroke="#111111"
+    strokeWidth="3"
     strokeLinejoin="round"
   />
   <path
-    d="M39 26C34 24 29 24.8 25 27.5V48C29 45.8 34 45.2 39 47V26Z"
-    fill="#FFFFFF"
-    stroke="#1B3B36"
-    strokeWidth="2.8"
+    d="M43 26.5C38 24.2 31.5 25 27 28V48C31.5 45.4 38 45 43 47V26.5Z"
+    fill="#FFFDF5"
+    stroke="#111111"
+    strokeWidth="3"
     strokeLinejoin="round"
   />
-  {/* Gold bookmark */}
   <path
-    d="M16.5 25.5V39L19 36.8L21.5 39V26.2"
-    fill="#C88A4B"
+    d="M15.5 34H22.5M15.5 39H21.5"
+    stroke="#111111"
+    strokeWidth="2.4"
+    strokeLinecap="round"
   />
 
-  {/* Simplified gift box in front right */}
+  <!-- Gift box -->
   <rect
-    x="26"
-    y="32"
-    width="22"
-    height="17"
-    rx="2.5"
-    fill="#FAF8F5"
-    stroke="#1B3B36"
+    x="30"
+    y="34"
+    width="19"
+    height="15"
+    rx="2"
+    fill="#FF8A80"
+    stroke="#111111"
     strokeWidth="2.8"
   />
   <rect
-    x="24"
-    y="27"
-    width="26"
-    height="5.5"
-    rx="1.8"
-    fill="#1B3B36"
+    x="28"
+    y="30"
+    width="23"
+    height="5"
+    rx="1.5"
+    fill="#FFE55C"
+    stroke="#111111"
+    strokeWidth="2.6"
   />
-  {/* Gold ribbon & bow */}
-  <path d="M37 27V49" stroke="#C88A4B" strokeWidth="3.2" />
-  <path
-    d="M37 27C33.5 21.5 28 22 28.5 25.2C28.9 27 33 27.2 37 27ZM37 27C40.5 21.5 46 22 45.5 25.2C45.1 27 41 27.2 37 27Z"
-    fill="#C88A4B"
-  />
+  <path d="M39.5 30V49" stroke="#111111" strokeWidth="2.8" />
 
-  {/* Crisp angled fountain pen nib top-right */}
-  <g transform="translate(42 8) rotate(28)">
+  <!-- Fountain pen -->
+  <g transform="translate(43 8) rotate(24)">
     <path
-      d="M5.5 1L10.5 11.5L8.2 23H2.8L0.5 11.5L5.5 1Z"
-      fill="#1B3B36"
+      d="M5 1.5L9.5 11L7.5 29H2.5L0.5 11L5 1.5Z"
+      fill="#69F0AE"
+      stroke="#111111"
+      strokeWidth="2.6"
+      strokeLinejoin="round"
     />
-    <path d="M5.5 2V11.5" stroke="#FAF8F5" strokeWidth="1.6" />
-    <circle cx="5.5" cy="12.5" r="1.4" fill="#C88A4B" />
+    <path d="M5 1.5V11" stroke="#111111" strokeWidth="2.2" />
   </g>
 </svg>
