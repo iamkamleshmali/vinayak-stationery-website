@@ -2,7 +2,7 @@
 
 Official storefront website for **Vinayak Stationery and Gifts Shop** — a 5.0★-rated neighbourhood store in Sector 14, Kopar Khairane, Navi Mumbai.
 
-**Live Site:** https://vinayak-stationery-website.vercel.app
+**Live Site:** https://vinayak-stationery-gift-shop.vercel.app
 
 ## Features
 
@@ -61,5 +61,5 @@ npm run lint
 
 ### Optional Environment Variables
 
-- `NEXT_PUBLIC_SITE_URL` — Canonical base URL for metadata, `sitemap.xml`, and `robots.txt` (defaults to `https://vinayakstationery.in`).
+- `NEXT_PUBLIC_SITE_URL` — Canonical base URL for metadata, `sitemap.xml`, and `robots.txt` (defaults to `https://vinayak-stationery-gift-shop.vercel.app`).
 - `NEXT_PUBLIC_GA_ID` — Google Analytics 4 measurement ID (loaded only after cookie consent).

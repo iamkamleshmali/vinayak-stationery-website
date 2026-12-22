@@ -19,7 +19,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://vinayakstationery.in";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://vinayak-stationery-gift-shop.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
