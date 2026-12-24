@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
 
+export const dynamic = "force-static";
+
 export const alt =
   "Vinayak Stationery and Gifts Shop — 5.0 Rated in Sector 14, Kopar Khairane, Navi Mumbai";
 export const size = {
