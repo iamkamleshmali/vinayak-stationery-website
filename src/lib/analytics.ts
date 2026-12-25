@@ -31,7 +31,6 @@ export function setStoredConsent(value: "accepted" | "declined"): void {
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
-    va?: (event: string, data?: Record<string, unknown>) => void;
   }
 }
 
@@ -48,9 +47,6 @@ export function trackWhatsAppClick(source: string): void {
         event_category: "engagement",
         event_label: source,
       });
-    }
-    if (typeof window.va === "function") {
-      window.va("event", { name: "whatsapp_cta_click", source });
     }
   } catch {
     // Never block user navigation on analytics errors

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Script from "next/script";
-import { Analytics } from "@vercel/analytics/next";
 import {
   CONSENT_EVENT_NAME,
   getStoredConsent,
@@ -27,29 +26,24 @@ export default function AnalyticsProvider() {
     };
   }, []);
 
-  if (!consented) return null;
+  if (!consented || !GA_MEASUREMENT_ID) return null;
 
   return (
     <>
-      <Analytics />
-      {GA_MEASUREMENT_ID && (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(
-              GA_MEASUREMENT_ID
-            )}`}
-            strategy="afterInteractive"
-          />
-          <Script id="ga4-init" strategy="afterInteractive">
-            {`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${GA_MEASUREMENT_ID}', { anonymize_ip: true });
-            `}
-          </Script>
-        </>
-      )}
+      <Script
+        src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(
+          GA_MEASUREMENT_ID
+        )}`}
+        strategy="afterInteractive"
+      />
+      <Script id="ga4-init" strategy="afterInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', '${GA_MEASUREMENT_ID}', { anonymize_ip: true });
+        `}
+      </Script>
     </>
   );
 }

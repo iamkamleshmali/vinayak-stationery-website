@@ -18,7 +18,7 @@ A modern digital storefront and product catalog website for **Vinayak Stationery
 - **Language:** [TypeScript](https://www.typescriptlang.org/) `^5.8.3` (`strict` mode)
 - **Styling:** [Tailwind CSS](https://tailwindcss.com/) `^4.1.0` (`@tailwindcss/postcss`) with `Plus Jakarta Sans` and `JetBrains Mono` via `next/font/google`
 - **Icons:** [Lucide React](https://lucide.dev/) `^0.511.0`
-- **Analytics:** `@vercel/analytics` `^2.0.1` (and optional GA4 via `NEXT_PUBLIC_GA_ID`, loaded only after cookie consent)
+- **Analytics:** Optional GA4 via `NEXT_PUBLIC_GA_ID` (loaded only after cookie consent)
 - **Linting:** ESLint `^9.39.5` with `eslint-config-next` `^15.5.9`
 - **Hosting:** [Cloudflare Pages](https://pages.cloudflare.com/)
 

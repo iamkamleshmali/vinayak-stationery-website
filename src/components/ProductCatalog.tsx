@@ -30,8 +30,7 @@ type FilterOption = "All" | ProductCategory;
 type QuickSortOption = "all" | "bestsellers" | "popular" | "new" | "az";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  "https://vinayak-stationery-gift-shop.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://vinayakstationery.pages.dev";
 
 const PREVIEW_PRODUCT_IDS = new Set([
   "st-1", // Stationery Bestseller

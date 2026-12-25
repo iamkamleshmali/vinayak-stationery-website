@@ -9,8 +9,7 @@ import { CATEGORY_THEME, type CatalogProduct } from "@/data/products";
 import { buildWhatsAppUrl } from "@/data/store";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  "https://vinayak-stationery-gift-shop.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://vinayakstationery.pages.dev";
 
 interface ProductModalProps {
   product: CatalogProduct | null;
